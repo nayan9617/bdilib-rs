@@ -1,0 +1,9 @@
+homepage: "https://github.com/nayan9617/bdilib-rs"
+language: rust
+primary_contact: "nayanp4925@gmail.com"
+main_repo: "https://github.com/nayan9617/bdilib-rs"
+fuzzing_engines:
+  - libfuzzer
+sanitizers:
+  - address
+  - undefined

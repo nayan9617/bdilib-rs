@@ -1,0 +1,28 @@
+[package]
+name = "bdilib-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.bdilib]
+path = ".."
+
+[[bin]]
+name = "delta_fuzzer"
+path = "fuzz_targets/delta_fuzzer.rs"
+doc = false
+test = false
+bench = false
+
+[[bin]]
+name = "pipeline_fuzzer"
+path = "fuzz_targets/pipeline_fuzzer.rs"
+doc = false
+test = false
+bench = false

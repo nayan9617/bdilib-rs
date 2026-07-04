@@ -1,0 +1,12 @@
+[package]
+name = "bdilib"
+version = "0.1.0"
+edition = "2021"
+description = "Binary Data Interchange Library — framing, delta, and TLV headers"
+license = "MIT"
+repository = "https://github.com/nayan9617/bdilib-rs"
+
+[dependencies]
+
+[profile.release]
+debug = 1
