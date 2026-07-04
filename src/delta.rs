@@ -35,13 +35,14 @@ impl DeltaCache {
     /// is retained so a later REFERENCE frame can still resolve interned
     /// labels published earlier in the session.
     pub fn install_base(&mut self, id: u32, data: Vec<u8>, strcache: &mut StrCache) -> Status {
-        let slot = self
+        let idx = self
             .slots
-            .iter_mut()
-            .find(|s| s.valid && s.id == id)
-            .or_else(|| self.slots.iter_mut().find(|s| !s.valid))
-            .unwrap_or(&mut self.slots[0]);
+            .iter()
+            .position(|s| s.valid && s.id == id)
+            .or_else(|| self.slots.iter().position(|s| !s.valid))
+            .unwrap_or(0);
 
+        let slot = &mut self.slots[idx];
         slot.valid = true;
         slot.id = id;
         slot.data = data;
