@@ -14,15 +14,8 @@ libfuzzer-sys = "0.4"
 path = ".."
 
 [[bin]]
-name = "delta_fuzzer"
-path = "fuzz_targets/delta_fuzzer.rs"
-doc = false
-test = false
-bench = false
-
-[[bin]]
-name = "pipeline_fuzzer"
-path = "fuzz_targets/pipeline_fuzzer.rs"
+name = "framing_fuzzer"
+path = "fuzz_targets/framing_fuzzer.rs"
 doc = false
 test = false
 bench = false

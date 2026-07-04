@@ -2,16 +2,13 @@
 
 **bdilib** is a Rust library for encoding, transporting, and decoding structured
 binary payloads over unreliable byte streams. It targets edge telemetry
-pipelines and inter-service relays where messages may arrive fragmented or
-incrementally patched against a cached base.
+pipelines and inter-service relays where messages may arrive fragmented.
 
 ## Features
 
 | Capability | Description |
 |------------|-------------|
-| Framing | Magic/version headers, CRC32, fragment reassembly |
-| Headers | TLV blocks with routing, timestamps, string tables |
-| Delta encoding | Patch-over-base reconstruction with a small base cache |
+| Framing | Magic/version headers, fragment reassembly |
 | Session API | Streaming `feed` / `flush` model |
 
 ## Quick start
@@ -22,7 +19,7 @@ use bdilib::Context;
 let mut ctx = Context::new();
 ctx.feed(&chunk);
 if let Ok(out) = ctx.flush() {
-    // out — decoded message body
+    // out.data — decoded message body
 }
 ```
 
@@ -35,12 +32,12 @@ cargo test
 
 ## Fuzzing
 
-The `fuzz/` directory contains libFuzzer harnesses (via `cargo-fuzz` /
-`libfuzzer-sys`) that stress the framing pipeline and delta sequencing:
+The `fuzz/` directory contains a libFuzzer harness (via `cargo-fuzz` /
+`libfuzzer-sys`) that stresses fragment reassembly:
 
 ```sh
 cargo install cargo-fuzz
-cargo fuzz run delta_fuzzer
+cargo fuzz run framing_fuzzer
 ```
 
 CI packaging is handled by [`.clusterfuzzlite/build.sh`](.clusterfuzzlite/build.sh).

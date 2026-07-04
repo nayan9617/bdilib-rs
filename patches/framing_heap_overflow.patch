@@ -1,0 +1,31 @@
+diff --git a/src/framing.rs b/src/framing.rs
+index bb8623a..21bb135 100644
+--- a/src/framing.rs
++++ b/src/framing.rs
+@@ -150,7 +150,12 @@ pub fn reasm_begin(r: &mut Reasm, hdr: &FrameHeader, max_message_size: u32) -> S
+     }
+ 
+     // Reserve room for the promised payload plus a little slack.
+-    let needed = hdr.total_length.wrapping_add(REASM_SLACK);
++    // Guard the add so a huge total_length cannot wrap needed to a
++    // tiny allocation that reasm_append would then overflow.
++    if hdr.total_length > u32::MAX - REASM_SLACK {
++        return Status::Corrupt;
++    }
++    let needed = hdr.total_length + REASM_SLACK;
+     if needed > max_message_size {
+         return Status::Corrupt;
+     }
+@@ -185,8 +190,10 @@ pub fn reasm_append(r: &mut Reasm, hdr: &FrameHeader, payload: &[u8]) -> Status
+         return Status::Corrupt;
+     }
+ 
+-    // Never accept more than the message promised in its first fragment.
+-    if (r.fill as u64) + (hdr.payload_len as u64) > r.expected as u64 {
++    // Never accept more than the message promised or the allocated capacity.
++    if (r.fill as u64) + (hdr.payload_len as u64) > r.expected as u64
++        || (r.fill as u64) + (hdr.payload_len as u64) > r.cap as u64
++    {
+         return Status::Corrupt;
+     }
+ 

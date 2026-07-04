@@ -1,0 +1,1 @@
+A heap buffer overflow occurs in reasm_append in src/framing.rs when a FRAG_FIRST frame sets total_length so that the reassembly allocation wraps to a size smaller than the fragment payload that is then copied into the buffer.
